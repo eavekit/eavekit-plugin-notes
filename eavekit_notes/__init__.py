@@ -10,7 +10,7 @@ class Notes(Plugin):
     name = "notes"
     title = "便签"
     protocol = "0.1"
-    version = "0.1.0"
+    version = "0.1.1"
     metadata = store.meta
     permissions = (Permission("notes:edit", "写便签", "便签"),)
     settings = (Setting("notes_max", "最多几条", 100, "到了就不能再写"),)

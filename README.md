@@ -7,6 +7,7 @@
 ## 开发
 
 ```bash
+pip install vendor/*.whl
 pip install --find-links vendor -e '.[dev]'
 pytest && (cd web && node --test)
 ```
@@ -17,7 +18,7 @@ pytest && (cd web && node --test)
 EAVEKIT_TEST_DB=postgresql+psycopg://用户:密码@127.0.0.1/空库 pytest
 ```
 
-框架的安装包在 `vendor/`，换新版就换掉这个文件，再改 `pyproject.toml` 里的版本。
+框架的安装包在 `vendor/`，换新版就换掉这个文件。`pyproject.toml` 里写的是范围，用到了新版才有的东西再改下限。先装 `vendor/` 里的，免得装到外面同名的包。
 
 ## 发版
 
