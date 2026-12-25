@@ -1,0 +1,15 @@
+/* 都写在自己的范围里，放进 @layer，站点自己的样式总是优先。站点没给的变量用后面的默认值 */
+@layer plugin {
+[data-plugin="notes"] { --edge: var(--line, color-mix(in srgb, currentColor 22%, transparent)); max-width: 640px }
+[data-plugin="notes"] h2 { margin: 0 0 16px }
+[data-plugin="notes"] form { display: flex; gap: 8px }
+[data-plugin="notes"] input { flex: 1; min-width: 0; color: inherit; background: var(--tile, transparent) }
+[data-plugin="notes"] :is(input, button) { font: inherit; box-sizing: border-box; min-height: 44px; padding: 0 14px; border: 1px solid var(--edge); border-radius: var(--round, 6px) }
+[data-plugin="notes"] button { flex: none; background: var(--sun, #b93520); color: var(--on-sun, #fff); border-color: transparent; font-weight: 600; cursor: pointer }
+[data-plugin="notes"] button:disabled { opacity: .45; cursor: not-allowed }
+[data-plugin="notes"] ul { list-style: none; margin: 16px 0 0; padding: 0 }
+[data-plugin="notes"] li { padding: 12px 0; border-top: 1px solid var(--edge); overflow-wrap: anywhere }
+[data-plugin="notes"] .notes-wrong { margin: 8px 0 0; color: var(--bad, light-dark(#a3201a, #ff9b8f)) }
+[data-plugin="notes"] .notes-wrong:empty { margin: 0 }
+[data-plugin="notes"] .notes-none { color: var(--soft, inherit) }
+}

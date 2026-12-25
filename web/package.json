@@ -1,10 +1,10 @@
 {
   "name": "eavekit-notes-web",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
-  "exports": "./index.js",
-  "files": ["index.js"],
+  "exports": { ".": "./index.js", "./page.js": "./page.js", "./page.css": "./page.css" },
+  "files": ["index.js", "page.js", "page.css"],
   "peerDependencies": { "vue": "^3.5.0", "eavekit-web": "^0.1.0" },
   "scripts": { "test": "node --test" }
 }
