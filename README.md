@@ -1,3 +1,5 @@
+<img src="docs/banner.svg" width="100%" alt="便签：最小的一间，照着它盖">
+
 # 便签
 
 屋檐 EaveKit 的一个插件。做什么、怎么装、有哪些设置，都在 [eavekit_notes/README.md](eavekit_notes/README.md)。
