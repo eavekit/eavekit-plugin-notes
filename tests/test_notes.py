@@ -1,15 +1,15 @@
 import pytest
 from eavekit import Refuse, check
 
-from eavekit_example import service
+from eavekit_notes import service
 
 
 def test_write_and_read(client):
-    assert client.post("/example", params={"text": "一"}).status_code == 200
-    assert [r["text"] for r in client.get("/example").json()["rows"]] == ["一"]
+    assert client.post("/notes", params={"text": "一"}).status_code == 200
+    assert [r["text"] for r in client.get("/notes").json()["rows"]] == ["一"]
 
 
-@pytest.mark.parametrize("method,path,perm", [("GET", "/example", None), ("POST", "/example?text=x", "example:edit")])
+@pytest.mark.parametrize("method,path,perm", [("GET", "/notes", None), ("POST", "/notes?text=x", "notes:edit")])
 def test_who_may(client, method, path, perm):
     del client.headers["x-can"]
     assert client.request(method, path).status_code == 401
@@ -17,9 +17,9 @@ def test_who_may(client, method, path, perm):
 
 
 def test_full(client, site):
-    site.stored["example_max"] = "1"
-    client.post("/example", params={"text": "一"})
-    got = client.post("/example", params={"text": "二"})
+    site.stored["notes_max"] = "1"
+    client.post("/notes", params={"text": "一"})
+    got = client.post("/notes", params={"text": "二"})
     assert got.status_code == 409 and "最多 1 条" in got.json()["detail"]
 
 

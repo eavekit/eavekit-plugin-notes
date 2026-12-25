@@ -1,4 +1,4 @@
-# 示例 example
+# 便签 notes
 
 ## 做什么
 
@@ -11,7 +11,7 @@
 需要协议 0.1，数据库用 SQLite 或 PostgreSQL 都行，不用参数。
 
 ```python
-kit = Kit(Site(), [Example()])
+kit = Kit(Site(), [Notes()])
 ```
 
 不要它：从清单里去掉，重启。
@@ -24,32 +24,32 @@ kit = Kit(Site(), [Example()])
 
 | 键 | 名字 | 默认 | 说明 |
 |---|---|---|---|
-| `example_max` | 最多几条 | 100 | 到了就不能再写 |
+| `notes_max` | 最多几条 | 100 | 到了就不能再写 |
 
 ## 权限
 
 | 键 | 能做什么 | 建议给谁 |
 |---|---|---|
-| `example:edit` | 写示例 | 普通成员 |
+| `notes:edit` | 写便签 | 普通成员 |
 
 ## 接口
 
 | 接口 | 谁能调 | 做什么 |
 |---|---|---|
-| `GET /example` | 登录 | 列出来 |
-| `POST /example` | `example:edit` | 写一条，满了回 409 |
+| `GET /notes` | 登录 | 列出来 |
+| `POST /notes` | `notes:edit` | 写一条，满了回 409 |
 
 ## 数据表
 
 | 表 | 存什么 | 有没有个人信息 |
 |---|---|---|
-| `example_items` | 内容、谁写的 | 有，内容是人写的 |
+| `notes_items` | 内容、谁写的 | 有，内容是人写的 |
 
 每小时清掉空的。
 
 ## 停用和移除
 
-去掉插件后表还在，重新装上照常用。不再要了，先备份，再删 `example_items` 表和 `plugin_migrations` 里以 `example:` 开头的记录。
+去掉插件后表还在，重新装上照常用。不再要了，先备份，再删 `notes_items` 表和 `plugin_migrations` 里以 `notes:` 开头的记录。
 
 ## 升级记录
 

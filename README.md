@@ -1,6 +1,6 @@
-# 示例
+# 便签
 
-屋檐 EaveKit 的一个插件。做什么、怎么装、有哪些设置，都在 [eavekit_example/README.md](eavekit_example/README.md)。
+屋檐 EaveKit 的一个插件。做什么、怎么装、有哪些设置，都在 [eavekit_notes/README.md](eavekit_notes/README.md)。
 
 ## 开发
 

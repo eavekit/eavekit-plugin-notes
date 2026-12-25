@@ -10,7 +10,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import QueuePool
 
-from eavekit_example import Example
+from eavekit_notes import Notes
 
 PG = os.environ.get("EAVEKIT_TEST_DB")
 
@@ -70,7 +70,7 @@ def site(tmp_path):
 
 @pytest.fixture
 def kit(site):
-    it = Kit(site, [Example()])
+    it = Kit(site, [Notes()])
     it.prepare()
     it.start()
     yield it
@@ -81,4 +81,4 @@ def kit(site):
 def client(kit):
     app = FastAPI()
     app.include_router(kit.router())
-    return TestClient(app, headers={"x-can": "example:edit"})
+    return TestClient(app, headers={"x-can": "notes:edit"})
