@@ -1,7 +1,6 @@
 // 现成的便签页，在后台安装时由插件管理加载。站点也可以不用它，照 index.js 自己写。
 // 不写模板：浏览器当场编译模板要放宽内容安全策略，所以用 h()
 import { h, onMounted, reactive } from 'vue'
-import { definePlugin } from 'eavekit-web'
 import { createNotes, notesPlugin } from './index.js'
 
 const LONGEST = 200
@@ -42,4 +41,4 @@ export const createPage = host => ({
   }
 })
 
-export default host => definePlugin(notesPlugin({ menus: [{ path: '/notes', title: '便签', component: createPage(host) }] }))
+export default host => notesPlugin({ blocks: [{ id: 'all', path: '/notes', title: '便签', component: createPage(host), fits: ['page'] }] })
