@@ -4,5 +4,5 @@ export const notesPlugin = ({ menus = [] } = {}) => ({ name: 'notes', protocol: 
 // host.api 见协议第 10 节
 export const createNotes = (host) => ({
   list: async () => (await host.api.get('/notes')).rows,
-  add: (text) => host.api.post(`/notes?text=${encodeURIComponent(text)}`)
+  add: (text) => host.api.post('/notes', { text })
 })

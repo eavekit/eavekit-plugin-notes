@@ -2,15 +2,22 @@
 
 from eavekit import Permission, Plugin, Setting, Task
 from fastapi import APIRouter
+from pydantic import BaseModel, ConfigDict, Field
 
 from . import service, store
+
+
+class NoteIn(BaseModel):
+    """写的内容放在请求体里，不放网址：网址会留在服务器的访问日志里。"""
+    model_config = ConfigDict(extra="forbid")
+    text: str = Field(min_length=1, max_length=store.LONGEST)
 
 
 class Notes(Plugin):
     name = "notes"
     title = "便签"
     protocol = "0.1"
-    version = "0.1.1"
+    version = "0.2.0"
     metadata = store.meta
     permissions = (Permission("notes:edit", "写便签", "便签"),)
     settings = (Setting("notes_max", "最多几条", 100, "到了就不能再写"),)
@@ -26,11 +33,13 @@ class Notes(Plugin):
 
         @api.get("")
         def some(me=host.user(), db=host.db()):
+            """列出来"""
             return {"rows": service.rows(db)}
 
         @api.post("")
-        def add(text: str, me=host.user("notes:edit"), db=host.db()):
-            new = service.add(db, me.id, text, host.setting("notes_max"))
+        def add(body: NoteIn, me=host.user("notes:edit"), db=host.db()):
+            """写一条"""
+            new = service.add(db, me.id, body.text, host.setting("notes_max"))
             db.commit()
             return {"id": new}
 
