@@ -17,7 +17,8 @@ class Notes(Plugin):
     name = "notes"
     title = "便签"
     protocol = "0.1"
-    version = "0.2.2"
+    version = "0.2.3"
+    project = "eavekit/eavekit-plugin-notes"
     metadata = store.meta
     permissions = (Permission("notes:edit", "写便签", "便签"),)
     settings = (Setting("notes_max", "最多几条", 100, "到了就不能再写，0 到 10000", least=0, most=10_000),)

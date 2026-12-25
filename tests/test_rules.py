@@ -1,5 +1,6 @@
 """每个插件都要过的，一般不用改。"""
 
+import ast
 import json
 import re
 import tomllib
@@ -35,6 +36,15 @@ def test_web_package_has_every_file():
             todo += re.findall(r"""['"]\./([^'"]+)['"]""", code)
             assert set(re.findall(r"""from ['"]([^.'"][^'"]*)['"]""", code)) <= {"vue", "eavekit-web"}
     assert used == set(told["files"]) and "page.js" in used
+
+
+def test_says_what_it_needs():
+    """后台安装和打包时不运行代码就要读得到，所以这几样都得直接写成文字。"""
+    code = ast.parse((ROOT / "eavekit_notes/__init__.py").read_text("utf-8")).body
+    (body,) = [c.body for c in code if isinstance(c, ast.ClassDef) and c.name == "Notes"]
+    told = {a.targets[0].id: a.value for a in body if isinstance(a, ast.Assign)}
+    assert ast.literal_eval(told["project"]) == "eavekit/eavekit-plugin-notes"
+    assert all(ast.literal_eval(told[k]) for k in ("depends", "suggests", "essential") if k in told)
 
 
 def test_can_be_made_without_arguments():
