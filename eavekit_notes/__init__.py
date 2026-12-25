@@ -16,8 +16,9 @@ class NoteIn(BaseModel):
 class Notes(Plugin):
     name = "notes"
     title = "便签"
+    tags = ("内容", "工具")
     protocol = "0.1"
-    version = "0.2.3"
+    version = "0.2.4"
     project = "eavekit/eavekit-plugin-notes"
     metadata = store.meta
     permissions = (Permission("notes:edit", "写便签", "便签"),)
