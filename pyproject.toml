@@ -1,6 +1,6 @@
 [project]
 name = "eavekit-notes"
-version = "0.2.4+eave"  # 发版改这里、插件类里的 version、web/package.json 和升级记录，测试会核对四处一样
+version = "0.2.5+eave"  # 发版改这里、插件类里的 version、web/package.json 和升级记录，测试会核对四处一样
 description = "记几条短便签"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -20,7 +20,7 @@ build-backend = "setuptools.build_meta"
 packages = ["eavekit_notes"]
 
 [tool.setuptools.package-data]
-eavekit_notes = ["icon.svg"]
+eavekit_notes = ["icon.svg", "shots/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
