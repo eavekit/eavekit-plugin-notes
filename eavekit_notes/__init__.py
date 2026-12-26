@@ -18,11 +18,11 @@ class Notes(Plugin):
     title = "便签"
     tags = ("内容", "工具")
     protocol = "0.1"
-    version = "0.2.6"
+    version = "0.2.7"
     project = "eavekit/eavekit-plugin-notes"
     metadata = store.meta
-    permissions = (Permission("notes:edit", "写便签", "便签"),)
-    settings = (Setting("notes_max", "最多几条", 100, "到了就不能再写，0 到 10000", least=0, most=10_000),)
+    permissions = (Permission("notes:edit", "编辑便签", "便签"),)
+    settings = (Setting("notes_max", "便签数量上限", 100, "达到上限后无法新增，0 到 10000", least=0, most=10_000),)
     tasks = (Task("清理空的便签", "trim", minutes=60),)
 
     def trim(self, db):

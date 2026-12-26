@@ -29,14 +29,14 @@ export const createPage = host => ({
     }
     onMounted(() => { dress(); run(load) })
     const form = () => h('form', { onSubmit: add }, [
-      h('input', { 'aria-label': '写一条', placeholder: '写一条', maxlength: LONGEST, value: s.text, onInput: e => { s.text = e.target.value } }),
-      h('button', { disabled: s.busy || !s.text.trim() }, '记下')
+      h('input', { 'aria-label': '输入便签内容', placeholder: '输入便签内容', maxlength: LONGEST, value: s.text, onInput: e => { s.text = e.target.value } }),
+      h('button', { disabled: s.busy || !s.text.trim() }, '添加')
     ])
     return () => h('div', { 'data-plugin': 'notes' }, [
       h('h2', '便签'),
       host.can('notes:edit') && form(),
       h('p', { class: 'notes-wrong', role: 'alert' }, s.wrong),
-      s.rows && (s.rows.length ? h('ul', s.rows.map(r => h('li', { key: r.id }, r.text))) : h('p', { class: 'notes-none' }, '还没有便签'))
+      s.rows && (s.rows.length ? h('ul', s.rows.map(r => h('li', { key: r.id }, r.text))) : h('p', { class: 'notes-none' }, '暂无便签'))
     ])
   }
 })
