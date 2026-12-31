@@ -1,44 +1,28 @@
-// 现成的便签页，在后台安装时由插件管理加载。站点也可以不用它，照 index.js 自己写。
-// 不写模板：浏览器当场编译模板要放宽内容安全策略，所以用 h()
-import { h, onMounted, reactive } from 'vue'
+// 现成的便签页，在后台安装时由插件管理加载。站点也可以不用它，照 index.js 自己写
+import { h } from 'vue'
 import { createNotes, notesPlugin } from './index.js'
+import { inZone, page } from './parts.js'
 
 const LONGEST = 200
 
-// 样式跟着页面走，站点不用另外引。颜色都用协议第 10 节的变量
-const dress = () => {
-  const href = new URL('./page.css', import.meta.url).href
-  if (![...document.styleSheets].some(s => s.href === href) && !document.querySelector(`link[href="${href}"]`)) document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href }))
+export const createPage = host => {
+  inZone(host)
+  const notes = createNotes(host), load = async ({ s }) => { s.rows = (await notes.list()).reverse() }
+  const add = k => e => {
+    e.preventDefault()
+    const text = k.s.text.trim()
+    if (text) k.run(async () => { await notes.add(text); k.s.text = ''; await load(k); k.say('已保存') })
+  }
+  return page('notes', '便签', {
+    state: { rows: [], text: '' }, load,
+    view: k => [
+      host.can('notes:edit') && h('form', { onSubmit: add(k) }, [
+        h('input', { 'aria-label': '输入便签内容', placeholder: '输入便签内容', maxlength: LONGEST, value: k.s.text, onInput: e => { k.s.text = e.target.value } }),
+        h('button', { class: 'main', disabled: k.s.busy || !k.s.text.trim() }, '保存')
+      ]),
+      k.s.rows.length ? h('ul', k.s.rows.map(r => h('li', { key: r.id }, h('div', { class: 'what' }, r.text)))) : k.none('暂无便签')
+    ]
+  })
 }
 
-export const createPage = host => ({
-  name: 'EavekitNotes',
-  setup() {
-    const notes = createNotes(host), s = reactive({ rows: null, text: '', busy: false, wrong: '' })
-    const run = async what => {
-      s.busy = true
-      s.wrong = ''
-      try { await what() } catch (e) { s.wrong = e.message }
-      s.busy = false
-    }
-    const load = async () => { s.rows = (await notes.list()).reverse() }
-    const add = e => {
-      e.preventDefault()
-      const text = s.text.trim()
-      if (text && !s.busy) run(async () => { await notes.add(text); s.text = ''; await load() })
-    }
-    onMounted(() => { dress(); run(load) })
-    const form = () => h('form', { onSubmit: add }, [
-      h('input', { 'aria-label': '输入便签内容', placeholder: '输入便签内容', maxlength: LONGEST, value: s.text, onInput: e => { s.text = e.target.value } }),
-      h('button', { disabled: s.busy || !s.text.trim() }, '添加')
-    ])
-    return () => h('div', { 'data-plugin': 'notes' }, [
-      h('h2', '便签'),
-      host.can('notes:edit') && form(),
-      h('p', { class: 'notes-wrong', role: 'alert' }, s.wrong),
-      s.rows && (s.rows.length ? h('ul', s.rows.map(r => h('li', { key: r.id }, r.text))) : h('p', { class: 'notes-none' }, '暂无便签'))
-    ])
-  }
-})
-
-export default host => notesPlugin({ blocks: [{ id: 'all', path: '/notes', title: '便签', component: createPage(host), fits: ['page'] }] })
+export default host => notesPlugin({ blocks: [{ id: 'all', path: '/notes', title: '便签', perm: 'notes:edit', component: createPage(host), fits: ['page'] }] })

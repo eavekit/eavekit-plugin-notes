@@ -18,7 +18,7 @@ class Notes(Plugin):
     title = "便签"
     tags = ("内容", "工具")
     protocol = "0.1"
-    version = "0.2.7"
+    version = "0.2.8"
     project = "eavekit/eavekit-plugin-notes"
     metadata = store.meta
     permissions = (Permission("notes:edit", "编辑便签", "便签"),)
