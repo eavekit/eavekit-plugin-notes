@@ -77,7 +77,7 @@ import notes from 'eavekit-notes-web/page.js'
 
 ## 升级记录
 
-### 0.2.7
+### 0.2.8
 
 各版本的更新内容、升级方法和能否回退，见 [CHANGELOG.md](CHANGELOG.md)。
 

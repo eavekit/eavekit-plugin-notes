@@ -1,15 +1,38 @@
 /* 都写在自己的范围里，放进 @layer，站点自己的样式总是优先。站点没给的变量用后面的默认值 */
 @layer plugin {
-[data-plugin="notes"] { --edge: var(--line, color-mix(in srgb, currentColor 22%, transparent)); max-width: 640px }
-[data-plugin="notes"] h2 { margin: 0 0 16px }
-[data-plugin="notes"] form { display: flex; gap: 8px }
-[data-plugin="notes"] input { flex: 1; min-width: 0; color: inherit; background: var(--tile, transparent) }
-[data-plugin="notes"] :is(input, button) { font: inherit; box-sizing: border-box; min-height: 44px; padding: 0 14px; border: 1px solid var(--edge); border-radius: var(--round, 6px) }
-[data-plugin="notes"] button { flex: none; background: var(--sun, #b93520); color: var(--on-sun, #fff); border-color: transparent; font-weight: 600; cursor: pointer }
-[data-plugin="notes"] button:disabled { opacity: .45; cursor: not-allowed }
-[data-plugin="notes"] ul { list-style: none; margin: 16px 0 0; padding: 0 }
-[data-plugin="notes"] li { padding: 12px 0; border-top: 1px solid var(--edge); overflow-wrap: anywhere }
-[data-plugin="notes"] .notes-wrong { margin: 8px 0 0; color: var(--bad, light-dark(#a3201a, #ff9b8f)) }
-[data-plugin="notes"] .notes-wrong:empty { margin: 0 }
-[data-plugin="notes"] .notes-none { color: var(--soft, inherit) }
+[data-plugin="notes"] { --edge: var(--line, color-mix(in srgb, currentColor 22%, transparent)); --quiet: var(--soft, color-mix(in srgb, currentColor 72%, transparent)); max-width: 860px }
+[data-plugin="notes"] :is(h2, h3) { margin: 0 0 12px; line-height: 1.3 }
+[data-plugin="notes"] h3 { margin-top: 28px; font-size: 1.05em }
+[data-plugin="notes"] h2.brief { font-size: 1.05em }
+[data-plugin="notes"] p { margin: 0 0 12px }
+[data-plugin="notes"] small { display: block; font-size: .875em; color: var(--quiet); overflow-wrap: anywhere }
+[data-plugin="notes"] :is(button, input, select, textarea) { font: inherit; box-sizing: border-box; min-height: 44px; padding: 0 14px; color: inherit; background: var(--tile, transparent); border: 1px solid var(--edge); border-radius: var(--round, 6px) }
+[data-plugin="notes"] button { cursor: pointer; white-space: nowrap }
+[data-plugin="notes"] button:hover:enabled { border-color: currentColor }
+[data-plugin="notes"] :is(button.main, button[aria-pressed="true"]) { background: var(--sun, #b93520); color: var(--on-sun, #fff); border-color: transparent; font-weight: 600 }
+[data-plugin="notes"] button:disabled { opacity: .5; cursor: not-allowed }
+[data-plugin="notes"] :is(input, select, textarea) { width: 100%; min-width: 0 }
+[data-plugin="notes"] textarea { padding: 10px 14px; line-height: 1.6; resize: vertical }
+[data-plugin="notes"] input:is([type="checkbox"]) { width: 22px; min-height: 22px; margin: 0 8px 0 0; vertical-align: middle }
+[data-plugin="notes"] label { display: block; margin: 0 0 12px }
+[data-plugin="notes"] label > span { display: block; margin-bottom: 4px; font-size: .875em; color: var(--quiet) }
+[data-plugin="notes"] .hint { margin: -8px 0 12px }
+[data-plugin="notes"] nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px }
+[data-plugin="notes"] ul { list-style: none; margin: 0; padding: 0 }
+[data-plugin="notes"] li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 0; border-top: 1px solid var(--edge) }
+[data-plugin="notes"] .what { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere }
+[data-plugin="notes"] .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+[data-plugin="notes"] .acts:empty { display: none }
+[data-plugin="notes"] .ask { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px }
+[data-plugin="notes"] :is(.wrong, .bad) { color: var(--bad, light-dark(#a3201a, #ff9b8f)) }
+[data-plugin="notes"] .good { color: var(--good, light-dark(#1d6b3a, #8fd6a5)) }
+[data-plugin="notes"] .none { color: var(--quiet) }
+[data-plugin="notes"] :is(.wrong, .said):empty { margin: 0 }
+[data-plugin="notes"] summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; list-style: none }
+[data-plugin="notes"] summary::-webkit-details-marker { display: none }
+[data-plugin="notes"] summary::before { content: "▸"; flex: none; width: 1em; margin-right: 4px; font-size: 1.25em; line-height: 1 }
+[data-plugin="notes"] details[open] > summary::before { content: "▾" }
+/* 以上各插件相同，要改一起改 */
+[data-plugin="notes"] form { display: flex; gap: 8px; margin: 0 0 16px }
+[data-plugin="notes"] form input { flex: 1; width: auto }
 }
