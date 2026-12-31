@@ -2,17 +2,25 @@
 
 # 便签
 
-记录简短便签。功能小，结构完整，可作为新插件的样板。
+[![版本](https://img.shields.io/github/v/release/eavekit/eavekit-plugin-notes?label=%E7%89%88%E6%9C%AC)](https://github.com/eavekit/eavekit-plugin-notes/releases/latest)
+[![测试](https://img.shields.io/github/actions/workflow/status/eavekit/eavekit-plugin-notes/check.yml?event=pull_request&label=%E6%B5%8B%E8%AF%95)](https://github.com/eavekit/eavekit-plugin-notes/actions/workflows/check.yml)
+[![框架](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Feavekit%2Feavekit-plugin-notes%2Fmain%2Fpyproject.toml&search=eavekit%3E%3D%28%5B0-9.%5D%2B%29&replace=%E2%89%A5%20$1&label=%E6%A1%86%E6%9E%B6&color=blue)](https://github.com/eavekit/eavekit/releases)
+[![Python](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Feavekit%2Feavekit-plugin-notes%2Fmain%2Fpyproject.toml&label=Python)](https://www.python.org/downloads/)
+[![许可证](https://img.shields.io/github/license/eavekit/eavekit-plugin-notes?label=%E8%AE%B8%E5%8F%AF%E8%AF%81)](LICENSE)
+
+记录简短便签。
 
 ## 做什么
 
-- 写一条，列出来，字数和条数都有上限，超了会告诉你。
-- 空的每小时自己清掉。
-- 设置、权限、接口、数据表、定时任务、前端、页面、测试各有一份最小的写法，照着改就是新插件。
+- 添加和查看便签，字数和条数有上限，超出时提示。
+- 每小时自动清理空便签。
+- 设置、权限、接口、数据表、定时任务、前端、页面和测试各有一份最小的写法，可在此基础上修改成新插件。
 
-不做的：分类、附件、分享。
+不支持：分类、附件、分享。
 
 ## 安装和开关
+
+需要协议 0.1，支持 SQLite 和 PostgreSQL，创建插件时无需参数。
 
 ```bash
 pip install vendor/*.whl
@@ -22,11 +30,15 @@ pip install vendor/*.whl
 kit = Kit(Site(), [Notes()])
 ```
 
-页面用现成的：`import notes from 'eavekit-notes-web/page.js'`，把 `notes(host)` 放进 `createKit` 的 `plugins`。装了插件管理的站点，在后台装上就有。
+安装了插件管理的站点，在后台安装后即可使用。自行接入页面时：
 
-要协议 0.1，SQLite 或 PostgreSQL 都行，不用参数。
+```js
+import notes from 'eavekit-notes-web/page.js'
+```
 
-不要它：从清单里去掉，重启。
+将 `notes(host)` 放进 `createKit` 的 `plugins`。
+
+停用：从清单中移除插件，然后重启。
 
 ## 依赖
 
@@ -34,7 +46,7 @@ kit = Kit(Site(), [Notes()])
 
 ## 设置
 
-| 键 | 名字 | 默认 | 说明 |
+| 键 | 名称 | 默认 | 说明 |
 |---|---|---|---|
 | `notes_max` | 便签数量上限 | 100 | 达到上限后无法新增，0 到 10000 |
 
@@ -48,68 +60,28 @@ kit = Kit(Site(), [Notes()])
 
 | 接口 | 谁能调 | 做什么 |
 |---|---|---|
-| `GET /notes` | 登录 | 列出来 |
-| `POST /notes` | `notes:edit` | 写一条，内容放在请求体的 `text`，最多 200 字，满了回 409 |
+| `GET /notes` | 登录 | 列出便签 |
+| `POST /notes` | `notes:edit` | 添加便签，内容放在请求体的 `text` 中，最多 200 字。达到数量上限时返回 409 |
 
 ## 数据表
 
 | 表 | 存什么 | 有没有个人信息 |
 |---|---|---|
-| `notes_items` | 内容、谁写的 | 有，内容是人写的 |
+| `notes_items` | 便签内容和作者 | 有，内容由用户填写 |
 
-每小时清掉空的。
+每小时清理空便签。
 
 ## 停用和移除
 
-去掉插件后表还在，重新装上照常用。不再要了，先备份，再删 `notes_items` 表。
+停用后数据表保留，重新安装后照常使用。不再使用时，先备份，再删除 `notes_items` 表。
 
 ## 升级记录
 
 ### 0.2.7
 
-后台的按钮、提示、报错和设置名换成软件里通行的说法，例如“记下”改成“添加”。设置的键、存着的值和接口都没有变，不用重新填。
+各版本的更新内容、升级方法和能否回退，见 [CHANGELOG.md](CHANGELOG.md)。
 
-最低要求没有变，没有升级步骤，能直接退回 0.2.6。
-
-### 0.2.6
-
-前端的写法换成 `blocks`，`notesPlugin({ menus })` 改成 `notesPlugin({ blocks })`，页面和地址不变。
-
-框架 0.1.13 起都能用，0.1.23 起只认这种写法，所以先更新它，再换框架。没有升级步骤，框架还在 0.1.22 以前的，能直接退回 0.2.5。
-
-### 0.2.5
-
-带上两张截图，插件管理 0.5.0 起在市场里看得到。功能没变，没有升级步骤，能直接退回 0.2.4。
-
-### 0.2.4
-
-写上了标签，简介换成好懂的一句，插件管理 0.3.2 起看得到。功能没变，没有升级步骤，能直接退回 0.2.3。
-
-### 0.2.3
-
-写明了自己是哪个项目。要框架 0.1.10。没有升级步骤，能直接退回 0.2.2。
-
-### 0.2.2
-
-最多几条只收 0 到 10000。设置不合范围的当没填。没有升级步骤，能直接退回 0.2.1。
-
-### 0.2.1
-
-能在后台安装，带一页现成的页面 `page.js`。要框架 0.1.5。没有升级步骤，能直接退回 0.2.0。
-
-### 0.2.0
-
-写便签的内容改成放在请求体 `{"text": …}` 里，不再写在网址上，免得留在访问日志里。超过 200 字回 422，不再悄悄截断。自己写页面的，后端和前端要一起升。表没变，能直接退回 0.1.1。
-
-### 0.1.1
-
-加图标；框架要 0.1.1 以上。没有升级步骤。
-
-### 0.1.0
-
-第一版，没有升级步骤。
-
-## 动手改
+## 开发
 
 ```bash
 pip install vendor/*.whl
@@ -117,6 +89,8 @@ pip install --find-links vendor -e '.[dev]'
 pytest && (cd web && node --test)
 ```
 
-[怎么测](https://github.com/eavekit/eavekit/blob/main/docs/test-a-plugin.md) · [怎么发版](https://github.com/eavekit/eavekit/blob/main/docs/release.md)
+[测试方法](https://github.com/eavekit/eavekit/blob/main/docs/test-a-plugin.md) · [发版方法](https://github.com/eavekit/eavekit/blob/main/docs/release.md)
 
-许可证：[Apache-2.0](LICENSE)。
+## 许可证
+
+[Apache-2.0](LICENSE)
