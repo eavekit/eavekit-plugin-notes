@@ -20,7 +20,7 @@
 
 ## 安装和开关
 
-需要协议 0.1，支持 SQLite 和 PostgreSQL，创建插件时无需参数。
+需要协议 0.1，支持 SQLite、PostgreSQL、MySQL 和 MariaDB，创建插件时无需参数。
 
 ```bash
 pip install vendor/*.whl
