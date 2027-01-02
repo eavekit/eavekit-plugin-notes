@@ -47,3 +47,12 @@ def test_functions_do_not_commit(kit, site):
         with pytest.raises(Refuse):
             service.add(db, 1, "二", 1)
         service.trim(db)
+
+
+def test_in_english(client, site):
+    site.stored["notes_max"] = "1"
+    client.post("/notes", json={"text": "a"})
+    ask = {"json": {"text": "b"}, "headers": {"accept-language": "en-US,en;q=0.9"}}
+    assert "最多 1 条" in client.post("/notes", **ask).json()["detail"]
+    site.languages = ("zh-CN", "en")
+    assert client.post("/notes", **ask).json()["detail"] == "The limit of 1 note has been reached. Delete some notes first"
