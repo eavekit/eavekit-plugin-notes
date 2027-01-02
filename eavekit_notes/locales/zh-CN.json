@@ -1,0 +1,9 @@
+{
+  "plugin.title": "便签",
+  "perm.edit": "编辑便签",
+  "set.max": "便签数量上限",
+  "set.max.help": "达到上限后无法新增，0 到 10000",
+  "task.trim": "清理空的便签",
+  "long": "最多 {most} 个字",
+  "full": "最多 {most} 条，请先删除部分便签"
+}

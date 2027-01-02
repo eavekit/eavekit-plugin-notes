@@ -5,6 +5,7 @@ from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import service, store
+from .text import T
 
 
 class NoteIn(BaseModel):
@@ -21,9 +22,9 @@ class Notes(Plugin):
     version = "0.2.8"
     project = "eavekit/eavekit-plugin-notes"
     metadata = store.meta
-    permissions = (Permission("notes:edit", "编辑便签", "便签"),)
-    settings = (Setting("notes_max", "便签数量上限", 100, "达到上限后无法新增，0 到 10000", least=0, most=10_000),)
-    tasks = (Task("清理空的便签", "trim", minutes=60),)
+    permissions = (Permission("notes:edit", T("perm.edit"), T("plugin.title")),)
+    settings = (Setting("notes_max", T("set.max"), 100, T("set.max.help"), least=0, most=10_000),)
+    tasks = (Task("清理空的便签", "trim", minutes=60, title=T("task.trim")),)
 
     def trim(self, db):
         service.trim(db)
